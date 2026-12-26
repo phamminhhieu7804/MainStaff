@@ -1,10 +1,39 @@
 <!doctype html>
-<html lang="en">
+<html lang="vi" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>staff-landing</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Staff SaaS — Phần mềm quản lý quán cafe và nhà hàng: chấm công khuôn mặt và GPS, xếp ca linh hoạt, tính lương tự động, gọi món QR tại bàn, thanh toán các gói cước dễ dàng và gửi hóa đơn điện tử qua email."
+    />
+    <meta property="og:title" content="Staff SaaS · Phần mềm quản lý quán cafe &amp; nhà hàng" />
+    <meta
+      property="og:description"
+      content="Chấm công khuôn mặt &amp; GPS, xếp ca, tính lương, gọi món QR tại bàn và hóa đơn điện tử ngay trên trình duyệt."
+    />
+    <meta name="theme-color" content="#F5F5F7" />
+    <title>Staff SaaS · Quản lý quán cafe &amp; nhà hàng</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('staff-saas-apple-theme');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#1D1C21' : '#F5F5F7');
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

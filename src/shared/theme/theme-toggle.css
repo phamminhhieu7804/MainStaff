@@ -1,0 +1,70 @@
+/* Lucian UX/UI Prompt #219 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#219 */
+/* Adapted header sun/moon toggle with circular reveal spin */
+
+.u219-tg-wrap {
+  display: inline-flex;
+  align-items: center;
+}
+
+.u219-tg {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ap-glass-strong);
+  box-shadow: inset 0 0 0 1px var(--ap-glass-border), var(--sc-shadow-sm);
+  color: var(--sc-ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.35s var(--ux-spring), background-color 0.25s var(--ux-ease),
+    box-shadow 0.25s var(--ux-ease);
+}
+
+.u219-tg:hover {
+  transform: translateY(-1px);
+  box-shadow: inset 0 0 0 1px var(--sc-accent), var(--sc-shadow-sm);
+}
+
+.u219-tg:active {
+  transform: scale(0.94);
+}
+
+.u219-tg:focus-visible {
+  outline: 2px solid var(--ux-accent);
+  outline-offset: 2px;
+}
+
+.u219-tg svg {
+  grid-area: 1 / 1;
+  width: 18px;
+  height: 18px;
+  transition: transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1), opacity 0.35s var(--ux-ease);
+}
+
+.u219-tg[data-mode="light"] .u219-sun {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.u219-tg[data-mode="light"] .u219-moon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.6);
+}
+
+.u219-tg[data-mode="dark"] .u219-sun {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.6);
+}
+
+.u219-tg[data-mode="dark"] .u219-moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u219-tg,
+  .u219-tg svg {
+    transition: none;
+  }
+}

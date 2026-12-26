@@ -1,0 +1,145 @@
+/* Lucian UX/UI Prompt #412 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#412 */
+/* Mobile header menu with morphing hamburger-to-X and spring-expanding opaque panel */
+
+.u412-bg {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--ap-glass-border);
+  border-radius: 999px;
+  background: var(--sc-surface-2);
+  color: var(--sc-ink);
+  transition: background-color 0.2s, transform 0.3s var(--ux-spring);
+  cursor: pointer;
+}
+
+.u412-bg:active {
+  transform: scale(0.92);
+}
+
+.u412-bg i {
+  position: absolute;
+  width: 16px;
+  height: 1.75px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.55s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.u412-bg i:first-child {
+  transform: translateY(-3.5px);
+}
+
+.u412-bg i:last-child {
+  transform: translateY(3.5px);
+}
+
+.u412-root.is-open .u412-bg {
+  background: var(--sc-ink);
+  color: var(--sc-canvas);
+  border-color: var(--sc-ink);
+}
+
+.u412-root.is-open .u412-bg i:first-child {
+  transform: rotate(45deg);
+}
+
+.u412-root.is-open .u412-bg i:last-child {
+  transform: rotate(-45deg);
+}
+
+.u412-sh {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s cubic-bezier(0.25, 1, 0.35, 1);
+}
+
+.u412-root.is-open .u412-sh {
+  grid-template-rows: 1fr;
+}
+
+.u412-sh > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.u412-panel {
+  margin-top: 8px;
+  border-radius: 24px;
+  background: var(--sc-surface);
+  border: 1px solid var(--sc-line-strong);
+  box-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.24);
+  padding: 6px 12px 14px;
+}
+
+.u412-ln {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.u412-ln li,
+.u412-go {
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.15s, transform 0.2s;
+}
+
+.u412-root.is-open .u412-ln li,
+.u412-root.is-open .u412-go {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.35s var(--ux-ease) calc(70ms + var(--i) * 45ms),
+    transform 0.55s cubic-bezier(0.3, 1.45, 0.5, 1) calc(70ms + var(--i) * 45ms);
+}
+
+.u412-ln a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 46px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--sc-line);
+  color: var(--sc-ink);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.u412-ln li:last-child a {
+  border-bottom: 0;
+}
+
+.u412-go {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background: var(--sc-ink);
+  color: var(--sc-canvas);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+@media (min-width: 1024px) {
+  .u412-bg,
+  .u412-sh {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u412-sh,
+  .u412-ln li,
+  .u412-go,
+  .u412-bg i {
+    transition: none !important;
+  }
+}

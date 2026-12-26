@@ -1,0 +1,141 @@
+/* Lucian UX/UI Prompt #002 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#002 */
+/* Magnetic arrow button adapted for primary F&B landing CTAs */
+
+.u002 {
+  --bg: var(--sc-cta);
+  --fg: var(--sc-cta-ink);
+  --blob: linear-gradient(135deg, #ffe066, #ffc929 58%, #ebb000);
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+}
+
+.u002-mag {
+  transition: translate 0.9s var(--ux-spring);
+}
+
+.u002-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  height: 58px;
+  padding: 0 8px 0 26px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--fg);
+  text-decoration: none;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: 0 18px 34px -20px var(--ux-shadow-strong);
+  transition: transform 0.6s var(--ux-spring), box-shadow 0.6s var(--ux-ease);
+}
+
+.u002-btn:hover {
+  box-shadow: 0 24px 42px -18px rgba(255, 201, 41, 0.48);
+}
+
+.u002-btn:active {
+  transform: scale(0.96);
+}
+
+.u002-btn:focus-visible {
+  outline: 2px solid var(--ux-accent);
+  outline-offset: 4px;
+}
+
+.u002-fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--blob);
+  clip-path: circle(21px at calc(100% - 29px) 50%);
+  transition: clip-path 0.8s var(--ux-ease);
+}
+
+.u002-btn:hover .u002-fill,
+.u002-btn:focus-visible .u002-fill {
+  clip-path: circle(160% at calc(100% - 29px) 50%);
+}
+
+.u002-txt {
+  position: relative;
+  overflow: hidden;
+  padding: 3px 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  transition: translate 0.7s var(--ux-spring), color 0.5s var(--ux-ease);
+}
+
+.u002-btn:hover .u002-txt {
+  color: #1d1c21;
+}
+
+.u002-orb {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #1d1c21;
+  overflow: hidden;
+  flex: none;
+  transition: translate 0.7s var(--ux-spring);
+}
+
+.u002-btn:hover .u002-orb {
+  color: #1d1c21;
+}
+
+.u002-orb svg {
+  position: absolute;
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.u002-orb svg:last-child {
+  transform: translateX(-38px);
+}
+
+.u002-btn:hover .u002-orb svg:first-child {
+  animation: u002-out 0.52s var(--ux-ease) forwards;
+}
+
+.u002-btn:hover .u002-orb svg:last-child {
+  animation: u002-in 0.58s var(--ux-spring) 0.14s forwards;
+}
+
+@keyframes u002-out {
+  to {
+    transform: translateX(38px);
+  }
+}
+
+@keyframes u002-in {
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u002-mag,
+  .u002-btn,
+  .u002-fill,
+  .u002-txt,
+  .u002-orb {
+    transition: none;
+  }
+  .u002-btn:hover .u002-orb svg:first-child,
+  .u002-btn:hover .u002-orb svg:last-child {
+    animation: none;
+  }
+}

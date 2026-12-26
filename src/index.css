@@ -1,1 +1,232 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
+@import "./styles/lucian-tokens.css";
+@import "./styles/apple-theme.css";
+
+@theme {
+  --color-brand-bg: #1d1c21;
+  --color-brand-secondary: #f5f5f7;
+  --color-brand-accent: #ffc929;
+  --color-brand-ink: #1d1d1f;
+  --color-brand-accent-ink: #1d1d1f;
+}
+
+:root {
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Be Vietnam Pro", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Light Mode Default — Apple Pearl (#f5f5f7) + Graphite (#1d1d1f) + Warm Gold (#ffc929) */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --sc-canvas: #f5f5f7;
+  --sc-surface: #ffffff;
+  --sc-surface-2: #eceef2;
+  --sc-surface-3: #e0e3e8;
+  --sc-ink: #1d1d1f;
+  --sc-ink-soft: #4e4e54;
+  --sc-ink-muted: #6e6e73;
+  --sc-navy: #1d1d1f;
+  --sc-accent: #8a5e00;
+  --sc-accent-hover: #704c00;
+  --sc-accent-ink: #ffffff;
+  --sc-accent-soft: rgba(255, 201, 41, 0.2);
+  --sc-cta: #ffc929;
+  --sc-cta-hover: #f2bc1b;
+  --sc-cta-ink: #1d1d1f;
+  --sc-jade: #1e8e3e;
+  --sc-jade-soft: #eefbf1;
+  --sc-amber: #925200;
+  --sc-danger: #c5221f;
+  --sc-danger-soft: #fff1f0;
+  --sc-line: rgba(0, 0, 0, 0.065);
+  --sc-line-strong: rgba(0, 0, 0, 0.12);
+  --sc-edge: rgba(255, 255, 255, 0.94);
+  --sc-nav-bg: rgba(255, 255, 255, 0.86);
+  --sc-shadow: 0 22px 48px -26px rgba(0, 0, 0, 0.16);
+  --sc-shadow-sm: 0 8px 22px -14px rgba(0, 0, 0, 0.12);
+  --sc-receipt-bg: #ffffff;
+  --sc-receipt-ink: #1d1d1f;
+
+  --ux-page: var(--sc-canvas);
+  --ux-surface: var(--sc-surface);
+  --ux-surface-2: var(--sc-surface-2);
+  --ux-surface-3: var(--sc-surface-3);
+  --ux-ink: var(--sc-ink);
+  --ux-ink-2: var(--sc-ink-soft);
+  --ux-ink-3: var(--sc-ink-muted);
+  --ux-line: var(--sc-line);
+  --ux-line-2: var(--sc-line-strong);
+  --ux-accent: var(--sc-accent);
+  --ux-accent-2: var(--sc-jade);
+  --ux-accent-soft: var(--sc-accent-soft);
+  --ux-accent-ink: var(--sc-accent-ink);
+  --ux-mint: var(--sc-jade);
+  --ux-warn: var(--sc-amber);
+  --ux-danger: var(--sc-danger);
+  --ux-shadow: rgba(0, 0, 0, 0.08);
+  --ux-shadow-strong: rgba(0, 0, 0, 0.18);
+  --ux-grad: linear-gradient(125deg, #8a5e00, #ffc929 65%, #1d1d1f);
+}
+
+/* Dark Mode — Graphite (#1d1c21) + Soft Mist (#f2f4f1) + Warm Gold (#ffc929) */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --sc-canvas: #1d1c21;
+  --sc-surface: #26252c;
+  --sc-surface-2: #16151a;
+  --sc-surface-3: #302e38;
+  --sc-ink: #f2f4f1;
+  --sc-ink-soft: #d7dbd5;
+  --sc-ink-muted: #a6aca4;
+  --sc-navy: #141317;
+  --sc-accent: #ffc929;
+  --sc-accent-hover: #ffd65a;
+  --sc-accent-ink: #1d1d1f;
+  --sc-accent-soft: rgba(255, 201, 41, 0.16);
+  --sc-cta: #ffc929;
+  --sc-cta-hover: #ffd65a;
+  --sc-cta-ink: #1d1d1f;
+  --sc-jade: #63d488;
+  --sc-jade-soft: rgba(52, 199, 89, 0.16);
+  --sc-amber: #ffc929;
+  --sc-danger: #ff9494;
+  --sc-danger-soft: rgba(255, 148, 148, 0.14);
+  --sc-line: rgba(242, 244, 241, 0.12);
+  --sc-line-strong: rgba(242, 244, 241, 0.22);
+  --sc-edge: rgba(242, 244, 241, 0.1);
+  --sc-nav-bg: rgba(29, 28, 33, 0.84);
+  --sc-shadow: 0 28px 60px -28px rgba(0, 0, 0, 0.72);
+  --sc-shadow-sm: 0 10px 26px -16px rgba(0, 0, 0, 0.58);
+  --sc-receipt-bg: #f2f4f1;
+  --sc-receipt-ink: #1d1d1f;
+
+  --ux-page: var(--sc-canvas);
+  --ux-surface: var(--sc-surface);
+  --ux-surface-2: var(--sc-surface-2);
+  --ux-surface-3: var(--sc-surface-3);
+  --ux-ink: var(--sc-ink);
+  --ux-ink-2: var(--sc-ink-soft);
+  --ux-ink-3: var(--sc-ink-muted);
+  --ux-line: var(--sc-line);
+  --ux-line-2: var(--sc-line-strong);
+  --ux-accent: var(--sc-accent);
+  --ux-accent-2: var(--sc-jade);
+  --ux-accent-soft: var(--sc-accent-soft);
+  --ux-accent-ink: var(--sc-accent-ink);
+  --ux-mint: var(--sc-jade);
+  --ux-warn: var(--sc-amber);
+  --ux-danger: var(--sc-danger);
+  --ux-shadow: rgba(0, 0, 0, 0.42);
+  --ux-shadow-strong: rgba(0, 0, 0, 0.72);
+  --ux-grad: linear-gradient(125deg, #ffc929, #ffe07d 55%, #f2f4f1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-display);
+    background: var(--sc-canvas);
+    color: var(--sc-ink);
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--sc-canvas);
+    color: var(--sc-ink);
+    font-family: var(--font-display);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  :is(a, button, input, select, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--sc-accent);
+    outline-offset: 2px;
+  }
+}
+
+.ux {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.skip-link {
+  position: fixed;
+  top: -80px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--sc-cta);
+  color: var(--sc-cta-ink);
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 9999; }
+
+.receipt-scallop {
+  background:
+    linear-gradient(-45deg, var(--sc-receipt-bg) 7px, transparent 0),
+    linear-gradient(45deg, var(--sc-receipt-bg) 7px, transparent 0);
+  background-repeat: repeat-x;
+  background-size: 14px 14px;
+  height: 14px;
+}
+
+.apple-aurora {
+  background:
+    radial-gradient(640px 380px at 84% 8%, rgba(255, 201, 41, 0.14), transparent 70%),
+    radial-gradient(560px 360px at 12% 86%, rgba(29, 29, 31, 0.045), transparent 72%),
+    var(--sc-canvas);
+}
+
+:root[data-theme="dark"] .apple-aurora {
+  background:
+    radial-gradient(620px 360px at 84% 10%, rgba(255, 201, 41, 0.1), transparent 70%),
+    radial-gradient(520px 320px at 14% 82%, rgba(242, 244, 241, 0.04), transparent 72%),
+    var(--sc-canvas);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

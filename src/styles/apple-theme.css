@@ -1,0 +1,101 @@
+/* Apple Liquid Glass & card elevation safely scoped in @layer components for Tailwind v4 */
+
+:root[data-theme="light"] {
+  --ap-glass-bg: rgba(255, 255, 255, 0.86);
+  --ap-glass-strong: #ffffff;
+  --ap-glass-nav: rgba(255, 255, 255, 0.88);
+  --ap-glass-border: rgba(0, 0, 0, 0.075);
+  --ap-glass-rim: rgba(255, 255, 255, 0.96);
+  --ap-shadow-card: 0 2px 14px rgba(0, 0, 0, 0.035), 0 0 0 1px rgba(0, 0, 0, 0.048);
+  --ap-shadow-float: 0 14px 36px -14px rgba(0, 0, 0, 0.14), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  --ap-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme="dark"] {
+  --ap-glass-bg: rgba(38, 37, 44, 0.84);
+  --ap-glass-strong: #26252c;
+  --ap-glass-nav: rgba(29, 28, 33, 0.86);
+  --ap-glass-border: rgba(242, 244, 241, 0.12);
+  --ap-glass-rim: rgba(242, 244, 241, 0.14);
+  --ap-shadow-card: 0 2px 14px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(242, 244, 241, 0.08);
+  --ap-shadow-float: 0 18px 44px -16px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(242, 244, 241, 0.12);
+  --ap-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer components {
+  .apple-nav-shell {
+    background: var(--ap-glass-nav);
+    border: 1px solid var(--ap-glass-border);
+    box-shadow: var(--ap-shadow-float);
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+  }
+
+  .apple-glass {
+    background: var(--ap-glass-bg);
+    border: 1px solid var(--ap-glass-border);
+    box-shadow: var(--ap-shadow-card);
+    backdrop-filter: blur(20px) saturate(170%);
+    -webkit-backdrop-filter: blur(20px) saturate(170%);
+  }
+
+  .apple-card {
+    background: var(--ap-glass-strong);
+    border: 1px solid var(--ap-glass-border);
+    box-shadow: var(--ap-shadow-card);
+    transition:
+      transform 0.35s var(--ap-ease),
+      box-shadow 0.35s var(--ap-ease),
+      border-color 0.25s ease;
+  }
+
+  .apple-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--ap-shadow-float);
+  }
+
+  .apple-headline {
+    letter-spacing: -0.036em;
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+
+  .apple-subhead {
+    letter-spacing: -0.01em;
+    line-height: 1.62;
+    text-wrap: pretty;
+  }
+
+  .apple-pill {
+    background: var(--ap-glass-strong);
+    border: 1px solid var(--ap-glass-border);
+    box-shadow:
+      inset 0 1px 0 var(--ap-glass-rim),
+      0 4px 14px -8px rgba(0, 0, 0, 0.14);
+  }
+
+  .apple-reveal {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) scale(0.99);
+    transition:
+      opacity 0.68s var(--ap-ease),
+      transform 0.68s var(--ap-ease);
+    will-change: opacity, transform;
+  }
+
+  .apple-reveal.is-in {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apple-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .apple-card:hover {
+    transform: none;
+  }
+}

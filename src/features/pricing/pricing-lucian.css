@@ -1,0 +1,166 @@
+/* Lucian UX/UI Prompt #056 & #278 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#056 */
+/* Sliding monthly/yearly toggle, wiggling savings badge, odometer digits, and tilting-bubble seat slider */
+
+.u056-sw {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--sc-surface);
+  box-shadow: 0 0 0 1px var(--sc-line-strong), var(--sc-shadow-sm);
+}
+
+.u056-knob {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: var(--w, 120px);
+  border-radius: 999px;
+  background: var(--sc-ink);
+  transform: translateX(var(--x, 0px));
+  transition: transform 0.5s var(--ux-spring), width 0.5s var(--ux-spring);
+}
+
+.u056-sw button {
+  position: relative;
+  z-index: 1;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--sc-ink-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.3s;
+}
+
+.u056-sw button[aria-checked="true"] {
+  color: var(--sc-canvas);
+}
+
+.u056-badge {
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  background: var(--sc-cta);
+  color: var(--sc-cta-ink);
+  font-size: 11px;
+  font-weight: 800;
+  transform-origin: 20% 50%;
+}
+
+.u056-badge.wig {
+  animation: u056-wig 0.7s var(--ux-ease);
+}
+
+@keyframes u056-wig {
+  20% { transform: rotate(-9deg) scale(1.1); }
+  45% { transform: rotate(7deg) scale(1.1); }
+  70% { transform: rotate(-3deg); }
+}
+
+.u056-od {
+  display: inline-flex;
+  height: 36px;
+  overflow: hidden;
+  line-height: 36px;
+  letter-spacing: -0.03em;
+  font-variant-numeric: proportional-nums;
+}
+
+.u056-col {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(calc(var(--d) * -36px));
+  transition: transform 0.65s var(--ux-spring);
+  transition-delay: calc(var(--k) * 32ms);
+}
+
+.u278-tr {
+  position: relative;
+  height: 44px;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.u278-rl {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 26px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--sc-surface-2);
+}
+
+.u278-fl {
+  position: absolute;
+  left: 0;
+  top: 26px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--sc-ink);
+}
+
+.u278-tc {
+  position: absolute;
+  top: 23px;
+  width: 2px;
+  height: 13px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--sc-ink-muted);
+  opacity: 0.45;
+}
+
+.u278-th {
+  position: absolute;
+  top: 18px;
+  width: 23px;
+  height: 23px;
+  margin-left: -11.5px;
+  border-radius: 50%;
+  background: var(--sc-surface);
+  border: 2px solid var(--sc-ink);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+  transition: transform 0.15s;
+}
+
+.u278-tr.is-drag .u278-th {
+  transform: scale(1.14);
+}
+
+.u278-bb {
+  position: absolute;
+  top: -6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--sc-ink);
+  color: var(--sc-canvas);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translateX(-50%) rotate(var(--tilt, 0deg));
+  transition: transform 0.25s var(--ux-spring);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u056-knob,
+  .u056-col,
+  .u278-bb,
+  .u278-th {
+    transition: none !important;
+    animation: none !important;
+  }
+}

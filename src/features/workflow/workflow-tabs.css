@@ -1,0 +1,96 @@
+/* Lucian UX/UI Prompt #416 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#416 */
+/* Jelly-thumb segmented tabs adapted for the F&B operational workflow */
+
+.u416-tl {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+  padding: 5px;
+  border-radius: 16px;
+  background: var(--ux-surface-2);
+  box-shadow: inset 0 0 0 1px var(--ux-line);
+}
+
+.u416-th {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: var(--l, 5px);
+  right: var(--r, 5px);
+  border-radius: 12px;
+  background: var(--ux-surface);
+  box-shadow:
+    0 0 0 1px var(--ux-line-2),
+    0 6px 16px -8px var(--ux-shadow-strong);
+  transition:
+    left var(--tl, 0.5s) cubic-bezier(0.3, 1.25, 0.45, 1),
+    right var(--tr, 0.5s) cubic-bezier(0.3, 1.25, 0.45, 1);
+}
+
+.u416-tab {
+  position: relative;
+  z-index: 1;
+  height: 40px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ux-ink-3);
+  transition: color 0.25s;
+}
+
+.u416-tab:hover {
+  color: var(--ux-ink-2);
+}
+
+.u416-tab[aria-selected="true"] {
+  color: var(--sc-ink);
+}
+
+.u416-tab:focus-visible {
+  outline: 2px solid var(--ux-accent);
+  outline-offset: 2px;
+}
+
+.u416-bar {
+  height: 6px;
+  border-radius: 99px;
+  background: var(--ux-surface-3);
+  overflow: hidden;
+}
+
+.u416-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--sc-accent), var(--sc-jade));
+  transform-origin: 0 50%;
+  transition: transform 0.65s cubic-bezier(0.3, 1.2, 0.4, 1);
+}
+
+@media (max-width: 560px) {
+  .u416-tl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .u416-th {
+    display: none;
+  }
+  .u416-tab[aria-selected="true"] {
+    background: var(--ux-surface);
+    box-shadow: 0 0 0 1px var(--ux-line-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u416-th,
+  .u416-bar i {
+    transition: none !important;
+  }
+}

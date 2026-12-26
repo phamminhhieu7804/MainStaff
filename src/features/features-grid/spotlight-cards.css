@@ -1,0 +1,94 @@
+/* Lucian UX/UI Prompt #228 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#228 */
+/* Cursor-lit glowing card borders adapted for responsive F&B bento layout */
+
+.u228-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.u228-c {
+  position: relative;
+  border-radius: 28px;
+  padding: 1.5px;
+  background:
+    radial-gradient(
+      260px circle at var(--cx, -500px) var(--cy, -500px),
+      rgba(255, 201, 41, calc(var(--o, 0) * 0.92)),
+      rgba(242, 244, 241, calc(var(--o, 0) * 0.35)) 45%,
+      transparent 72%
+    ),
+    var(--sc-line);
+}
+
+:root[data-theme="light"] .u228-c {
+  background:
+    radial-gradient(
+      260px circle at var(--cx, -500px) var(--cy, -500px),
+      rgba(138, 94, 0, calc(var(--o, 0) * 0.85)),
+      rgba(29, 28, 33, calc(var(--o, 0) * 0.25)) 46%,
+      transparent 72%
+    ),
+    var(--sc-line-strong);
+}
+
+.u228-c--wide {
+  grid-column: span 2;
+}
+
+.u228-in {
+  position: relative;
+  height: 100%;
+  border-radius: 26.5px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      320px circle at var(--cx, -500px) var(--cy, -500px),
+      rgba(255, 201, 41, calc(var(--o, 0) * 0.13)),
+      transparent 60%
+    ),
+    var(--ap-glass-strong);
+  box-shadow: var(--ap-shadow-card);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+}
+
+:root[data-theme="light"] .u228-in {
+  background:
+    radial-gradient(
+      320px circle at var(--cx, -500px) var(--cy, -500px),
+      rgba(255, 201, 41, calc(var(--o, 0) * 0.16)),
+      transparent 60%
+    ),
+    var(--ap-glass-strong);
+}
+
+.u228-ic {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: var(--sc-accent-soft);
+  color: var(--sc-accent);
+  box-shadow: inset 0 0 0 1px var(--sc-line);
+}
+
+@media (max-width: 960px) {
+  .u228-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .u228-c--wide {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 639px) {
+  .u228-grid {
+    grid-template-columns: 1fr;
+  }
+}
